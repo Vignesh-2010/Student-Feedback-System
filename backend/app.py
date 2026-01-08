@@ -9,7 +9,7 @@ import sqlite3
 from datetime import datetime
 import os
 
-app = Flask(_name_)
+app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend communication
 
 # Database file path
@@ -136,7 +136,7 @@ def get_feedbacks():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     # Initialize database on startup
     init_db()
     
