@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Feedback System</h1>
+            <p>Share your thoughts and view feedback from other students</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('submit')">Submit Feedback</button>
+            <button class="tab-button" onclick="showTab('view')">View All Feedbacks</button>
+        </div>
+
+        <!-- Submit Feedback Section -->
+        <div id="submit-section" class="tab-content active">
+            <h2>Submit Your Feedback</h2>
+            
+            <!-- Feedback Form -->
+            <form id="feedback-form">
+                <div class="form-group">
+                    <label for="name">Student Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Feedback Message *</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Share your feedback here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Feedback</button>
+            </form>
+
+            <!-- Message Display -->
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- View Feedbacks Section -->
+        <div id="view-section" class="tab-content">
+            <div class="view-header">
+                <h2>All Feedbacks</h2>
+                <button onclick="loadFeedbacks()" class="btn-refresh">🔄 Refresh</button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">Loading feedbacks...</div>
+
+            <!-- Feedbacks Table -->
+            <div id="feedbacks-container">
+                <table id="feedbacks-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbacks-body">
+                        <!-- Feedbacks will be inserted here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- No Data Message -->
+            <div id="no-data" class="no-data" style="display: none;">
+                <p>No feedbacks available yet. Be the first to submit!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Student Feedback System | Built with HTML, CSS, JavaScript & Flask</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
